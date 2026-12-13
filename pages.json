@@ -1,0 +1,7 @@
+{
+  "files": {
+    "./backend.py": "./backend.py",
+    "./gui.py": "./gui.py",
+    "./templates/index.html": "./templates/index.html"
+  }
+}
