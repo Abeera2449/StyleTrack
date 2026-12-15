@@ -1,27 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StyleTrack | Clothing Sales</title>
-<link rel="stylesheet" href="./static/style.css">
-<style>
-.runtime{color:#dbe5f0;text-align:center;font-size:13px;margin:0 0 18px}button:disabled{opacity:.5;cursor:wait}#error:empty{display:none}#error{margin-bottom:12px}
-/* Keep the same navy, white, centered dashboard even if an older stylesheet is cached. */
-body,header,main{background:#17314d}header,.section-head,.metric{text-align:center}header h1,.section-head h2{color:white}.section-head{display:block}.section-head span{color:#dbe5f0}.metric{background:#fff}.metric span{color:#2a2f36}.metric strong{color:#17466b}.panel{color:#17314d;background:white}.panel h2{color:#17314d;text-align:center}footer{color:#dbe5f0}
-</style>
-<script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StyleTrack | Clothing Sales</title><link rel="stylesheet" href="/static/style.css"></head>
 <body><header><div class="brand">STYLETRACK <span>/ SALES ANALYTICS</span></div><h1>Clothing performance dashboard</h1><p>Track sales, gross profit and your revenue goal.</p></header><main>
-<p id="runtime_status" class="runtime" role="status">Starting lightweight Python… If this stays, check internet access or try refreshing.</p>
-<noscript><p class="error">Browser scripting must be enabled to run Python.</p></noscript>
-<p id="error" class="error" role="alert"></p>
-<div class="section-head"><h2>Performance overview</h2><span id="period">No sales yet</span></div><section class="metrics">
-<article class="metric"><span>Total sales</span><strong id="sales">Rs. 0.00</strong></article>
-<article class="metric"><span>Gross profit</span><strong id="profit">Rs. 0.00</strong></article>
-<article class="metric"><span>Average product sales</span><strong id="average_product">Rs. 0.00</strong></article>
-<article class="metric"><span>Average daily sales</span><strong id="average_daily">Rs. 0.00</strong></article>
-<article class="metric"><span>Units sold</span><strong id="units">0</strong></article>
-<article class="metric"><span>Best seller by units</span><strong id="best">-</strong></article></section>
-<div class="columns"><section class="panel"><h2>Add sales</h2><form id="add_form"><label for="product">Product</label><select id="product"><option>T-Shirt</option><option>Hoodies</option><option>Jackets</option><option>Jeans</option></select><label for="quantity">Quantity sold</label><input id="quantity" type="number" min="1" max="1000000" required placeholder="e.g. 10"><label for="date">Sale date</label><input id="date" type="date" required><button id="add_button" disabled>Add sales record</button></form></section>
-<section class="panel"><h2>Sales target</h2><div id="percentage" class="target-number">0.0%</div><progress id="progress" value="0" max="100"></progress><p id="target_status">Remaining: Rs. 50,000.00</p><form id="target_form"><label for="target">Overall target (PKR)</label><input id="target" type="number" min="1" max="1000000000000" required value="50000"><button id="target_button" disabled>Update target</button></form></section></div>
-<section class="panel"><h2>Product performance</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Cost/unit</th><th>Price/unit</th><th>Units sold</th><th>Sales</th><th>Gross profit</th></tr></thead><tbody id="product_rows"><tr><td>T-Shirt</td><td>Rs. 500.00</td><td>Rs. 800.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Hoodies</td><td>Rs. 1,500.00</td><td>Rs. 2,200.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Jackets</td><td>Rs. 2,000.00</td><td>Rs. 3,000.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Jeans</td><td>Rs. 1,200.00</td><td>Rs. 1,800.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr></tbody><tfoot><tr><th>Total</th><td></td><td></td><th id="total_units">0</th><th id="total_sales">Rs. 0.00</th><th id="total_profit">Rs. 0.00</th></tr></tfoot></table></div></section>
-<section class="panel"><h2>Sales vs. profit</h2><p class="legend"><span>■ Sales</span> <span>■ Gross profit</span></p><div id="chart"></div></section>
-<section class="panel"><h2>Sales history</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Sales</th><th>Profit</th><th>Action</th></tr></thead><tbody id="history"><tr><td colspan="6">No sales recorded yet.</td></tr></tbody></table></div></section>
-<footer>Average product sales uses sold product types. Daily average covers all calendar days between first and last sale. Gross profit excludes operating expenses. Target covers all recorded sales.</footer></main>
-<script type="mpy" src="./pages_fast.py"></script></body></html>
+$error
+<section class="panel catalogue" aria-labelledby="catalogue-title">
+    <div class="catalogue-heading">
+        <div class="catalogue-kicker">STYLETRACK / THE COLLECTION</div>
+        <h2 id="catalogue-title">Our Products</h2>
+        <p>Explore our clothing range and selling prices.</p>
+    </div>
+    <div class="product-grid">$catalogue</div>
+</section>
+<div class="section-head"><h2>Performance overview</h2><span>$period</span></div><section class="metrics">$metrics</section>
+<div class="columns"><section class="panel"><h2>Add sales</h2><form method="post" action="/"><input type="hidden" name="action" value="add"><label for="product">Product</label><select id="product" name="product">$options</select><label for="quantity">Quantity sold</label><input id="quantity" name="quantity" type="number" min="1" max="1000000" required placeholder="e.g. 10"><label for="date">Sale date</label><input id="date" name="date" type="date" required value="$today"><button>Add sales record</button></form></section>
+<section class="panel"><h2>Sales target</h2><div class="target-number">$percentage%</div><progress value="$progress" max="100"></progress><p>$status</p><form method="post" action="/"><input type="hidden" name="action" value="target"><label for="target">Overall target (PKR)</label><input id="target" name="target" type="number" min="1" max="1000000000000" required value="$target"><button>Update target</button></form></section></div>
+<section class="panel"><h2>Product performance</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Cost/unit</th><th>Price/unit</th><th>Units sold</th><th>Sales</th><th>Gross profit</th></tr></thead><tbody>$product_rows</tbody><tfoot><tr><th>Total</th><td></td><td></td><th>$units</th><th>$sales</th><th>$profit</th></tr></tfoot></table></div></section>
+<section class="panel"><h2>Sales vs. profit</h2><p class="legend"><span>■ Sales</span> <span>■ Gross profit</span></p>$chart</section>
+<section class="panel"><h2>Sales history</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Sales</th><th>Profit</th><th>Action</th></tr></thead><tbody>$history</tbody></table></div></section>
+<footer>Average product sales uses sold product types. Daily average covers all calendar days between first and last sale. Gross profit excludes operating expenses. Target covers all recorded sales.</footer></main></body></html>
