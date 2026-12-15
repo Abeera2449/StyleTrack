@@ -20,6 +20,25 @@ def render_dashboard(records, target, error=''):
                          ('Units sold', report['units']), ('Best seller by units', report['best'])]:
         metrics += f'<article class="metric"><span>{title}</span><strong>{escape(str(value))}</strong></article>'
     options = ''.join(f'<option>{escape(name)}</option>' for name in PRODUCTS)
+    # Build the catalogue from the same product prices used in sales calculations.
+    product_details = {
+        'T-Shirt': ('tshirt.jpg', 'Everyday essentials'),
+        'Hoodies': ('hoodie.jpg', 'Streetwear collection'),
+        'Jackets': ('jacket.jpg', 'Modern outerwear'),
+        'Jeans': ('jeans.jpg', 'Denim collection'),
+    }
+    catalogue = ''
+    for name, (cost, price) in PRODUCTS.items():
+        filename, description = product_details[name]
+        catalogue += (
+            f'<article class="product-card">'
+            f'<div class="product-photo"><img src="/static/images/{filename}" '
+            f'alt="{escape(name)}" width="624" height="624"></div>'
+            f'<div class="product-info"><span class="product-category">{escape(description)}</span>'
+            f'<h3>{escape(name)}</h3><div class="product-price">Rs. {price:,}</div>'
+            f'<div class="product-cost">Cost / unit <strong>Rs. {cost:,}</strong></div>'
+            f'</div></article>'
+        )
     product_rows, chart, history = '', '', ''
     maximum = max(1, *(p['sales'] for p in report['products'].values()))
     for name, p in report['products'].items():
@@ -36,4 +55,4 @@ def render_dashboard(records, target, error=''):
         history += '<tr>' + ''.join(f'<td>{escape(str(v))}</td>' for v in values)
         history += f'<td><form method="post" action="/"><input type="hidden" name="action" value="delete"><input type="hidden" name="record" value="{i}"><button class="delete">Delete</button></form></td></tr>'
     template = Template((ROOT / 'templates' / 'index.html').read_text(encoding='utf-8'))
-    return template.substitute(error=f'<p class="error" role="alert">{escape(error)}</p>' if error else '', period=escape(report['period']), metrics=metrics, options=options, today=date.today().isoformat(), percentage=f"{report['percentage']:.1f}", progress=min(100, report['percentage']), status='Target achieved' if report['sales'] >= target else 'Remaining: ' + money(report['remaining']), target=target, product_rows=product_rows, units=report['units'], sales=money(report['sales']), profit=money(report['profit']), chart=chart, history=history or '<tr><td colspan="6">No sales recorded yet.</td></tr>')
+    return template.substitute(error=f'<p class="error" role="alert">{escape(error)}</p>' if error else '', period=escape(report['period']), catalogue=catalogue, metrics=metrics, options=options, today=date.today().isoformat(), percentage=f"{report['percentage']:.1f}", progress=min(100, report['percentage']), status='Target achieved' if report['sales'] >= target else 'Remaining: ' + money(report['remaining']), target=target, product_rows=product_rows, units=report['units'], sales=money(report['sales']), profit=money(report['profit']), chart=chart, history=history or '<tr><td colspan="6">No sales recorded yet.</td></tr>')
