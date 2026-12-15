@@ -29,6 +29,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.dashboard()
         elif path == '/static/style.css':
             self.send_content((ROOT / 'static' / 'style.css').read_bytes(), 'text/css; charset=utf-8')
+        elif path in {
+            '/static/images/tshirt.jpg', '/static/images/hoodie.jpg',
+            '/static/images/jacket.jpg', '/static/images/jeans.jpg'
+        }:
+            image = ROOT / path.lstrip('/')
+            if image.is_file():
+                self.send_content(image.read_bytes(), 'image/jpeg')
+            else:
+                self.send_error(404)
         else:
             self.send_error(404)
 
