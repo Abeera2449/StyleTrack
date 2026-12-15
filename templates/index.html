@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StyleTrack | Clothing Sales</title><link rel="stylesheet" href="/static/style.css"></head>
 <body><header><div class="brand">STYLETRACK <span>/ SALES ANALYTICS</span></div><h1>Clothing performance dashboard</h1><p>Track sales, gross profit and your revenue goal.</p></header><main>
 $error
+<section class="panel catalogue" aria-labelledby="catalogue-title">
+    <div class="catalogue-heading">
+        <div class="catalogue-kicker">STYLETRACK / THE COLLECTION</div>
+        <h2 id="catalogue-title">Our Products</h2>
+        <p>Explore our clothing range and selling prices.</p>
+    </div>
+    <div class="product-grid">$catalogue</div>
+</section>
 <div class="section-head"><h2>Performance overview</h2><span>$period</span></div><section class="metrics">$metrics</section>
 <div class="columns"><section class="panel"><h2>Add sales</h2><form method="post" action="/"><input type="hidden" name="action" value="add"><label for="product">Product</label><select id="product" name="product">$options</select><label for="quantity">Quantity sold</label><input id="quantity" name="quantity" type="number" min="1" max="1000000" required placeholder="e.g. 10"><label for="date">Sale date</label><input id="date" name="date" type="date" required value="$today"><button>Add sales record</button></form></section>
 <section class="panel"><h2>Sales target</h2><div class="target-number">$percentage%</div><progress value="$progress" max="100"></progress><p>$status</p><form method="post" action="/"><input type="hidden" name="action" value="target"><label for="target">Overall target (PKR)</label><input id="target" name="target" type="number" min="1" max="1000000000000" required value="$target"><button>Update target</button></form></section></div>
