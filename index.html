@@ -1,19 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StyleTrack | Clothing Sales</title><link rel="stylesheet" href="/static/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StyleTrack | Clothing Sales</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17314d;color:#f5f7fb;font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:#17314d;color:#fff;padding:26px 20px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{font-weight:800;letter-spacing:2px;color:#9ee5ce;margin-bottom:8px;text-align:center}.brand span{font-weight:400;color:#d7dfeb;font-size:13px}
+h1{font-size:clamp(28px,4vw,40px);margin:10px 0 6px;text-align:center}header p{margin:0;color:#dbe5f0;text-align:center}
+main{max-width:1200px;margin:auto;padding:24px 18px 36px;background:#17314d}
+h2{font-size:24px;margin:0 0 16px;text-align:center;color:#fff}
+.section-head{display:block;text-align:center;margin-bottom:10px}.section-head span,footer,.metric span{color:#60748a;font-size:13px}.section-head span{display:block;color:#d7dfeb;margin-top:6px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.metric,.panel{background:#ffffff;border:0;border-radius:14px;padding:22px;box-shadow:none}
+.metric{text-align:center;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.metric span{display:block;color:#2a2f36;font-size:14px;font-weight:500;text-align:center}
+.metric strong{display:block;font-size:clamp(20px,2.4vw,30px);margin-top:14px;color:#17466b;text-align:center;line-height:1.35}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{margin-bottom:18px;color:#1b2e44}.panel h2{color:#17314d;font-size:24px}
+label{display:block;margin:10px 0 5px;font-weight:700;color:#17314d}input,select,button{font:inherit;border-radius:8px;padding:11px 12px}input,select{width:100%;border:1px solid #c6d2de;background:#f7f9fc}button{border:0;background:#17314d;color:white;cursor:pointer;font-weight:700;margin-top:14px;width:100%}button:hover{background:#0f2439}.target-number{font-size:36px;font-weight:800;color:#17314d;text-align:center}progress{width:100%;height:18px;accent-color:#17314d}.panel p{text-align:center}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;background:#fff}th,td{text-align:center;padding:10px;border-bottom:1px solid #e3eaf1;color:#17314d}th{background:#eef3f8;font-size:13px}tfoot th{background:#dfe8f3}.delete{background:#a34242;width:auto;padding:5px 10px;margin:0}.delete:hover{background:#813232}
+.legend{text-align:center;color:#17314d}.legend span:first-child{color:#3279b5}.legend span:last-child{color:#16836f}.chart-item{margin:12px 0;color:#17314d}.chart-item b{display:block;text-align:center;margin-bottom:6px}.bar-row{display:flex;align-items:center;gap:10px;margin:5px 0}.track{flex:1;background:#e9eff4;height:14px;border-radius:3px;overflow:hidden}.bar{height:100%}.sales{background:#3279b5}.profit{background:#16836f}.bar-row span{min-width:118px;text-align:right;font-size:12px;color:#17314d}.error{padding:12px;background:#fbe8e8;color:#8f2525;border-radius:6px;margin-bottom:18px}footer{padding:8px 2px;color:#d7dfeb;text-align:center}.cta-note{text-align:center;color:#d7dfeb;margin-top:8px}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:650px){.metrics{grid-template-columns:1fr}.metric,.panel{padding:16px}}
+
+/* Product catalogue — responsive fashion cards */
+.catalogue{padding:clamp(16px,3vw,30px);margin-bottom:26px;background:#fff}
+.catalogue-heading{text-align:center;margin-bottom:24px}
+.catalogue-kicker{font-size:10px;font-weight:800;letter-spacing:2.5px;color:#497768;margin-bottom:8px}
+.catalogue .catalogue-heading h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.6px;margin:0 0 5px}
+.catalogue-heading p{margin:0;color:#637487;font-size:14px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product-card{min-width:0;background:#fff;border:1px solid #e1e7ed;border-radius:15px;overflow:hidden;box-shadow:0 5px 16px rgba(23,49,77,.08);transition:transform .22s ease,box-shadow .22s ease}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(23,49,77,.15)}
+.product-photo{overflow:hidden;background:#c8ae94;aspect-ratio:1/1}
+.product-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.product-card:hover img{transform:scale(1.045)}
+.product-info{padding:16px;text-align:left}
+.product-category{display:block;color:#647689;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700}
+.product-info h3{font-size:20px;line-height:1.3;color:#17314d;margin:6px 0}
+.product-price{font-size:23px;font-weight:800;color:#16836f;line-height:1.35;margin-bottom:12px}
+.product-cost{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid #e4eaf0;padding-top:10px;color:#60748a;font-size:12px}
+.product-cost strong{color:#17314d;font-weight:700}
+@media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.product-grid{gap:10px}.product-info{padding:10px}.product-info h3{font-size:17px}.product-price{font-size:18px}.product-category{font-size:9px;letter-spacing:.5px}}
+@media(max-width:300px){.product-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.product-card,.product-photo img{transition:none}.product-card:hover,.product-card:hover img{transform:none}}
+
+</style>
+<style>
+.runtime{color:#dbe5f0;text-align:center;font-size:13px;margin:0 0 18px}button:disabled{opacity:.5;cursor:wait}#error:empty{display:none}#error{margin-bottom:12px}
+/* Keep the same navy, white, centered dashboard even if an older stylesheet is cached. */
+body,header,main{background:#17314d}header,.section-head,.metric{text-align:center}header h1,.section-head h2{color:white}.section-head{display:block}.section-head span{color:#dbe5f0}.metric{background:#fff}.metric span{color:#2a2f36}.metric strong{color:#17466b}.panel{color:#17314d;background:white}.panel h2{color:#17314d;text-align:center}footer{color:#dbe5f0}
+</style>
+<script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script></head>
 <body><header><div class="brand">STYLETRACK <span>/ SALES ANALYTICS</span></div><h1>Clothing performance dashboard</h1><p>Track sales, gross profit and your revenue goal.</p></header><main>
-$error
-<section class="panel catalogue" aria-labelledby="catalogue-title">
-    <div class="catalogue-heading">
-        <div class="catalogue-kicker">STYLETRACK / THE COLLECTION</div>
-        <h2 id="catalogue-title">Our Products</h2>
-        <p>Explore our clothing range and selling prices.</p>
-    </div>
-    <div class="product-grid">$catalogue</div>
-</section>
-<div class="section-head"><h2>Performance overview</h2><span>$period</span></div><section class="metrics">$metrics</section>
-<div class="columns"><section class="panel"><h2>Add sales</h2><form method="post" action="/"><input type="hidden" name="action" value="add"><label for="product">Product</label><select id="product" name="product">$options</select><label for="quantity">Quantity sold</label><input id="quantity" name="quantity" type="number" min="1" max="1000000" required placeholder="e.g. 10"><label for="date">Sale date</label><input id="date" name="date" type="date" required value="$today"><button>Add sales record</button></form></section>
-<section class="panel"><h2>Sales target</h2><div class="target-number">$percentage%</div><progress value="$progress" max="100"></progress><p>$status</p><form method="post" action="/"><input type="hidden" name="action" value="target"><label for="target">Overall target (PKR)</label><input id="target" name="target" type="number" min="1" max="1000000000000" required value="$target"><button>Update target</button></form></section></div>
-<section class="panel"><h2>Product performance</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Cost/unit</th><th>Price/unit</th><th>Units sold</th><th>Sales</th><th>Gross profit</th></tr></thead><tbody>$product_rows</tbody><tfoot><tr><th>Total</th><td></td><td></td><th>$units</th><th>$sales</th><th>$profit</th></tr></tfoot></table></div></section>
-<section class="panel"><h2>Sales vs. profit</h2><p class="legend"><span>■ Sales</span> <span>■ Gross profit</span></p>$chart</section>
-<section class="panel"><h2>Sales history</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Sales</th><th>Profit</th><th>Action</th></tr></thead><tbody>$history</tbody></table></div></section>
-<footer>Average product sales uses sold product types. Daily average covers all calendar days between first and last sale. Gross profit excludes operating expenses. Target covers all recorded sales.</footer></main></body></html>
+<p id="runtime_status" class="runtime" role="status">Starting lightweight Python… If this stays, check internet access or try refreshing.</p>
+<noscript><p class="error">Browser scripting must be enabled to run Python.</p></noscript>
+<p id="error" class="error" role="alert"></p>
+
+<section class="panel catalogue" aria-labelledby="catalogue-title"><div class="catalogue-heading"><div class="catalogue-kicker">STYLETRACK / COLLECTION</div><h2 id="catalogue-title">Our Products</h2><p>Explore our clothing collection and unit prices.</p></div><div class="product-grid">
+<article class="product-card"><div class="product-photo"><img src="./static/images/tshirt.jpg" alt="T-Shirt" width="624" height="624" decoding="async"></div><div class="product-info"><span class="product-category">Everyday essentials</span><h3>T-Shirt</h3><div class="product-price">Rs. 800</div><div class="product-cost">Cost / unit <strong>Rs. 500</strong></div></div></article>
+<article class="product-card"><div class="product-photo"><img src="./static/images/hoodie.jpg" alt="Hoodies" width="624" height="624" decoding="async"></div><div class="product-info"><span class="product-category">Streetwear collection</span><h3>Hoodies</h3><div class="product-price">Rs. 2,200</div><div class="product-cost">Cost / unit <strong>Rs. 1,500</strong></div></div></article>
+<article class="product-card"><div class="product-photo"><img src="./static/images/jacket.jpg" alt="Jackets" width="624" height="624" decoding="async"></div><div class="product-info"><span class="product-category">Modern outerwear</span><h3>Jackets</h3><div class="product-price">Rs. 3,000</div><div class="product-cost">Cost / unit <strong>Rs. 2,000</strong></div></div></article>
+<article class="product-card"><div class="product-photo"><img src="./static/images/jeans.jpg" alt="Jeans" width="624" height="624" decoding="async"></div><div class="product-info"><span class="product-category">Denim collection</span><h3>Jeans</h3><div class="product-price">Rs. 1,800</div><div class="product-cost">Cost / unit <strong>Rs. 1,200</strong></div></div></article>
+</div></section>
+<div class="section-head"><h2>Performance overview</h2><span id="period">No sales yet</span></div><section class="metrics">
+<article class="metric"><span>Total sales</span><strong id="sales">Rs. 0.00</strong></article>
+<article class="metric"><span>Gross profit</span><strong id="profit">Rs. 0.00</strong></article>
+<article class="metric"><span>Average product sales</span><strong id="average_product">Rs. 0.00</strong></article>
+<article class="metric"><span>Average daily sales</span><strong id="average_daily">Rs. 0.00</strong></article>
+<article class="metric"><span>Units sold</span><strong id="units">0</strong></article>
+<article class="metric"><span>Best seller by units</span><strong id="best">-</strong></article></section>
+<div class="columns"><section class="panel"><h2>Add sales</h2><form id="add_form"><label for="product">Product</label><select id="product"><option>T-Shirt</option><option>Hoodies</option><option>Jackets</option><option>Jeans</option></select><label for="quantity">Quantity sold</label><input id="quantity" type="number" min="1" max="1000000" required placeholder="e.g. 10"><label for="date">Sale date</label><input id="date" type="date" required><button id="add_button" disabled>Add sales record</button></form></section>
+<section class="panel"><h2>Sales target</h2><div id="percentage" class="target-number">0.0%</div><progress id="progress" value="0" max="100"></progress><p id="target_status">Remaining: Rs. 50,000.00</p><form id="target_form"><label for="target">Overall target (PKR)</label><input id="target" type="number" min="1" max="1000000000000" required value="50000"><button id="target_button" disabled>Update target</button></form></section></div>
+<section class="panel"><h2>Product performance</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Cost/unit</th><th>Price/unit</th><th>Units sold</th><th>Sales</th><th>Gross profit</th></tr></thead><tbody id="product_rows"><tr><td>T-Shirt</td><td>Rs. 500.00</td><td>Rs. 800.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Hoodies</td><td>Rs. 1,500.00</td><td>Rs. 2,200.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Jackets</td><td>Rs. 2,000.00</td><td>Rs. 3,000.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr><tr><td>Jeans</td><td>Rs. 1,200.00</td><td>Rs. 1,800.00</td><td>0</td><td>Rs. 0.00</td><td>Rs. 0.00</td></tr></tbody><tfoot><tr><th>Total</th><td></td><td></td><th id="total_units">0</th><th id="total_sales">Rs. 0.00</th><th id="total_profit">Rs. 0.00</th></tr></tfoot></table></div></section>
+<section class="panel"><h2>Sales vs. profit</h2><p class="legend"><span>■ Sales</span> <span>■ Gross profit</span></p><div id="chart"></div></section>
+<section class="panel"><h2>Sales history</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Sales</th><th>Profit</th><th>Action</th></tr></thead><tbody id="history"><tr><td colspan="6">No sales recorded yet.</td></tr></tbody></table></div></section>
+<footer>Average product sales uses sold product types. Daily average covers all calendar days between first and last sale. Gross profit excludes operating expenses. Target covers all recorded sales.</footer></main>
+<script type="mpy" src="./pages_fast.py"></script></body></html>
